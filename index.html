@@ -351,7 +351,6 @@
     <div class="nav-links" id="navLinks">
       <a href="#services">Services</a>
       <a href="#branches">Locations</a>
-      <a href="#order">Start an Order</a>
       <a href="#track">Track an Order</a>
       <a href="#contact">Contact</a>
       <a href="tel:16154593005" class="nav-cta">Call (615) 459-3005</a>
@@ -467,49 +466,18 @@
       <div class="track-grid">
         <div>
           <h2>Where's my order?</h2>
-          <p>Enter the claim number from your ticket to see its status.</p>
+          <p>Enter the order number from your ticket to see its status.</p>
           <form class="track-form" id="trackForm">
-            <input class="track-input" id="trackInput" placeholder="Claim number from your ticket" autocomplete="off" aria-label="Claim ticket number" />
+            <input class="track-input" id="trackInput" placeholder="Order number from your ticket" autocomplete="off" aria-label="Order number" />
             <button class="btn-track" type="submit">Track</button>
           </form>
-          <div class="track-hint" id="trackHint">Demo data for now — try <button type="button" data-demo="SDC-10432">SDC-10432</button> or <button type="button" data-demo="SDC-10488">SDC-10488</button></div>
+          <div class="track-hint" id="trackHint">Demo data for now — try <button type="button" data-demo="10432">10432</button> or <button type="button" data-demo="10488">10488</button></div>
         </div>
         <div>
           <div id="trackResult"></div>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section" id="order">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-kicker">Start an order</div>
-      <h2>Tell us what you're bringing in.</h2>
-      <p>Send a request and we'll call or text to confirm pickup or drop-off. You pay at the counter.</p>
-    </div>
-    <form class="order-form" id="orderForm" novalidate>
-      <div class="field"><label for="orderName">Full name</label><input id="orderName" name="name" required autocomplete="name"></div>
-      <div class="field"><label for="orderPhone">Phone</label><input id="orderPhone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
-      <div class="field"><label for="orderEmail">Email (optional)</label><input id="orderEmail" name="email" type="email" autocomplete="email"></div>
-      <div class="field"><label for="orderBranch">Location</label>
-        <select id="orderBranch" name="branch"><option>35 S Lowry St</option><option>Second location</option></select></div>
-      <div class="field"><label for="orderService">Service</label>
-        <select id="orderService" name="service">
-          <option>Dry Cleaning</option><option>Tailoring &amp; Alterations</option><option>Wedding Gown Preservation</option>
-          <option>Monogramming</option><option>Men's Suits</option><option>Dresses</option><option>Drapes</option>
-          <option>Table Covers</option><option>Comforters</option><option>Laundry</option><option>Ironing</option>
-          <option>Stain Removal</option><option>Same-Day Service</option>
-        </select></div>
-      <div class="field"><label for="orderDate">Preferred date</label><input id="orderDate" name="pickup_date" type="date"></div>
-      <div class="field wide"><label for="orderNotes">Notes</label><textarea id="orderNotes" name="notes" rows="3" placeholder="Items, stains, deadline"></textarea></div>
-      <div class="field"><label for="orderOffer">Offer code (optional)</label><input id="orderOffer" name="offer_code" autocapitalize="characters"></div>
-      <div class="field wide order-actions">
-        <button class="btn btn-primary" type="submit" id="orderSubmit">Send request</button>
-        <span class="order-msg" id="orderMsg" role="status" aria-live="polite"></span>
-      </div>
-    </form>
   </div>
 </section>
 
@@ -573,11 +541,8 @@
     </div>
     <div class="offer-card-body">
       <p id="offerDesc"></p>
-      <div class="offer-code-row" id="offerCodeRow" hidden>
-        <span class="offer-code" id="offerCode"></span>
-        <button class="offer-copy" id="offerCopyBtn">Copy code</button>
-      </div>
-      <a href="#order" class="btn btn-primary" id="offerUse" style="width:100%; justify-content:center;">Use it on an order</a>
+      <div class="offer-code-row"><span class="offer-code" id="offerDiscount"></span></div>
+      <a href="tel:16154593005" class="btn btn-primary" style="width:100%; justify-content:center;">Call (615) 459-3005</a>
     </div>
   </div>
 </div>
@@ -589,8 +554,8 @@
    Nothing below that reads/writes live data will work until
    these are filled in.
    ============================================================ */
-const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_URL_HERE';
-const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+const SUPABASE_URL = 'https://mtebwmnqfwtiutfimcng.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10ZWJ3bW5xZnd0aXV0ZmltY25nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzOTAwOTUsImV4cCI6MjA4OTk2NjA5NX0.p2NwRjxXEJVpin0kr4gN_l1crDimM-3MmWcWhSL6HUI';
 const SUPABASE_READY = !SUPABASE_URL.startsWith('PASTE_');
 
 function sbHeaders(extra){
@@ -623,34 +588,27 @@ offerClose.addEventListener('click', closeOffer);
 offerOverlay.addEventListener('click', e => { if (e.target === offerOverlay) closeOffer(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOffer(); });
 
-document.getElementById('offerUse').addEventListener('click', closeOffer);
 
-/* The offer comes from the `offers` table (added in the admin app).
+/* The offer comes from the `offers` table, added in the admin app.
    Only a row that is active AND whose start/end window covers right
-   now is shown; otherwise the tab stays hidden. */
-let currentOffer = null;
+   now is shown; otherwise the tab stays hidden. Discount only, no code. */
 async function loadOffer(){
   if (!SUPABASE_READY) return;
   try {
     const now = new Date().toISOString();
-    const url = `${SUPABASE_URL}/rest/v1/offers?select=title,description,code,ends_at`
+    const url = `${SUPABASE_URL}/rest/v1/offers?select=title,description,discount_percent,ends_at`
       + `&active=eq.true&starts_at=lte.${encodeURIComponent(now)}&ends_at=gte.${encodeURIComponent(now)}`
       + `&order=starts_at.desc&limit=1`;
     const res = await fetch(url, { headers: sbHeaders() });
     if (!res.ok) return;
     const rows = await res.json();
     if (!rows.length) return;
-    currentOffer = rows[0];
-    const ends = new Date(currentOffer.ends_at).toLocaleDateString('en-US', { month:'long', day:'numeric' });
+    const o = rows[0];
+    const ends = new Date(o.ends_at).toLocaleDateString('en-US', { month:'long', day:'numeric' });
     document.getElementById('offerKicker').textContent = 'Offer ends ' + ends;
-    document.getElementById('offerTitle').textContent = currentOffer.title;
-    document.getElementById('offerDesc').textContent = currentOffer.description || '';
-    if (currentOffer.code) {
-      document.getElementById('offerCode').textContent = currentOffer.code;
-      document.getElementById('offerCodeRow').hidden = false;
-      const f = document.getElementById('orderOffer');
-      if (f) f.value = currentOffer.code;
-    }
+    document.getElementById('offerTitle').textContent = o.title;
+    document.getElementById('offerDesc').textContent = o.description || '';
+    document.getElementById('offerDiscount').textContent = Number(o.discount_percent) + '% OFF';
     offerTab.hidden = false;
     try {
       if (!sessionStorage.getItem('sdc_offer_seen')) {
@@ -661,93 +619,13 @@ async function loadOffer(){
 }
 loadOffer();
 
-document.getElementById('offerCopyBtn').addEventListener('click', () => {
-  const code = document.getElementById('offerCode').textContent;
-  const btn = document.getElementById('offerCopyBtn');
-  const prev = btn.textContent;
-  navigator.clipboard?.writeText(code).then(() => {
-    btn.textContent = 'Copied';
-    setTimeout(() => btn.textContent = prev, 1500);
-  }).catch(() => {});
-});
-
-
-/* ---------- Order request form -> web_order_requests ---------- */
-const orderForm = document.getElementById('orderForm');
-const orderMsg = document.getElementById('orderMsg');
-function setOrderMsg(text, cls){ orderMsg.textContent = text; orderMsg.className = 'order-msg ' + (cls || ''); }
-orderForm.addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = new FormData(orderForm);
-  const name = (f.get('name') || '').trim();
-  const phone = (f.get('phone') || '').trim();
-  orderForm.querySelectorAll('.field').forEach(x => x.classList.remove('invalid'));
-  if (!name || phone.replace(/\D/g,'').length < 10) {
-    if (!name) document.getElementById('orderName').parentElement.classList.add('invalid');
-    if (phone.replace(/\D/g,'').length < 10) document.getElementById('orderPhone').parentElement.classList.add('invalid');
-    setOrderMsg('Enter your name and a 10-digit phone number.', 'err');
-    return;
-  }
-  if (!SUPABASE_READY) { setOrderMsg('Online requests are not connected yet. Please call (615) 459-3005.', 'err'); return; }
-  const btn = document.getElementById('orderSubmit');
-  btn.disabled = true; setOrderMsg('Sending…');
-  const row = {
-    name, phone,
-    email: (f.get('email') || '').trim() || null,
-    branch: f.get('branch'),
-    service: f.get('service'),
-    pickup_date: f.get('pickup_date') || null,
-    notes: (f.get('notes') || '').trim() || null,
-    offer_code: (f.get('offer_code') || '').trim().toUpperCase() || null,
-  };
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/web_order_requests`, {
-      method: 'POST',
-      headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
-      body: JSON.stringify(row),
-    });
-    if (!res.ok) throw new Error(res.status);
-    orderForm.reset();
-    if (currentOffer && currentOffer.code) document.getElementById('orderOffer').value = currentOffer.code;
-    setOrderMsg('Request sent. We will contact you to confirm.', 'ok');
-  } catch (err) {
-    setOrderMsg('Could not send. Please try again or call (615) 459-3005.', 'err');
-  } finally { btn.disabled = false; }
-});
-
-/* ============================================================
-   ORDER TRACKING — demo data below.
-
-   To wire this to live Supabase data:
-
-   1. In the Supabase SQL editor, create a public read-only VIEW
-      that exposes ONLY the tracking fields (never the full
-      `orders` table, which has customer and pricing data):
-
-        create view public_order_status as
-          select barcode as claim_code, status, created_at, delivered_at
-          from orders;
-
-        grant select on public_order_status to anon;
-
-   2. Replace fetchOrderStatus() below with:
-
-        async function fetchOrderStatus(code) {
-          const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/public_order_status?claim_code=eq.${encodeURIComponent(code)}`,
-            { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } }
-          );
-          const rows = await res.json();
-          return rows[0] || null;
-        }
-
-   3. Map the returned `status` string to one of the four steps
-      below (Dropped Off / Cleaning / Ready / Picked Up).
-   ============================================================ */
+/* ORDER TRACKING reads the status from the `orders` table through the
+   get_order_status() function (see supabase.sql). Demo data is used only
+   until the Supabase values above are filled in. */
 
 const DEMO_ORDERS = {
-  'SDC-10432': { name: 'J. Winfrey', status: 'ready' },
-  'SDC-10488': { name: 'M. Horn', status: 'cleaning' },
+  '10432': { name: 'J. Winfrey', status: 'ready' },
+  '10488': { name: 'M. Horn', status: 'cleaning' },
 };
 
 const STEPS = [
@@ -762,12 +640,17 @@ function mapStatus(status){
   if (v === 'delivered') return 'picked_up';
   if (v === 'ready') return 'ready';
   if (v === 'voided') return 'voided';
-  if (['new','pending','received','dropped off'].includes(v)) return 'dropped';
+  if (v === 'pending') return 'cleaning';
+  if (['new','received','dropped off'].includes(v)) return 'dropped';
   return 'cleaning';
 }
 async function fetchOrderStatus(code) {
   if (SUPABASE_READY) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/public_order_status?claim_code=eq.${encodeURIComponent(code.trim())}&select=claim_code,status&limit=1`, { headers: sbHeaders() });
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_order_status`, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ p_code: code.trim() }),
+    });
     if (!res.ok) return null;
     const rows = await res.json();
     return rows[0] ? { claim_code: rows[0].claim_code, name: 'Your order', status: mapStatus(rows[0].status) } : null;
