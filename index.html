@@ -1,0 +1,825 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Smyrna Dry Cleaning</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,380;0,9..144,460;0,9..144,560;1,9..144,460&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout concept: a single scrolling claim-ticket — left-aligned hero,
+     a two-column garment-tag service list, two ticket-stub branch cards,
+     and an order lookup styled like the dashed-edge claim stub itself. */
+  :root{
+    --ink:#20303F;
+    --ink-soft:#4C6378;
+    --paper:#FAF5EA;
+    --paper-raised:#FFFFFF;
+    --brass:#B9842E;
+    --brass-deep:#8F6523;
+    --sky:#3F7A9E;
+    --sage:#5E7F5B;
+    --line: rgba(32,48,63,0.16);
+    --line-soft: rgba(32,48,63,0.08);
+    --danger:#B8544F;
+    --maxw: 1180px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F2ECDE;
+      --ink-soft:#B9C3CC;
+      --paper:#141C24;
+      --paper-raised:#1C2630;
+      --brass:#D6A24D;
+      --brass-deep:#E8B968;
+      --sky:#6FB0D6;
+      --sage:#8FB38A;
+      --line: rgba(242,236,222,0.14);
+      --line-soft: rgba(242,236,222,0.07);
+      --danger:#E29490;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F2ECDE;
+    --ink-soft:#B9C3CC;
+    --paper:#141C24;
+    --paper-raised:#1C2630;
+    --brass:#D6A24D;
+    --brass-deep:#E8B968;
+    --sky:#6FB0D6;
+    --sage:#8FB38A;
+    --line: rgba(242,236,222,0.14);
+    --line-soft: rgba(242,236,222,0.07);
+    --danger:#E29490;
+    color-scheme: dark;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', -apple-system, sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-left:max(16px, env(safe-area-inset-left, 0px));
+    padding-right:max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:460;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:-0.01em;
+    text-wrap:balance;
+  }
+
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+  button{ font-family:inherit; }
+
+  :focus-visible{ outline:2.5px solid var(--sky); outline-offset:3px; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; }
+  .mono{ font-family:'IBM Plex Mono', monospace; font-variant-numeric:tabular-nums; }
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky; top:env(safe-area-inset-top, 0px); z-index:40;
+    margin:0 max(-16px, calc(-1 * env(safe-area-inset-left, 0px) - 16px)) 0 max(-16px, calc(-1 * env(safe-area-inset-right, 0px) - 16px));
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px max(16px, env(safe-area-inset-left, 0px)) 14px max(16px, env(safe-area-inset-right, 0px));
+    max-width:var(--maxw); margin:0 auto; gap:20px;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; min-width:0; }
+  .brand img{ width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid var(--line); flex-shrink:0; }
+  .brand-text{ font-family:'Fraunces', serif; font-size:19px; font-weight:560; line-height:1.1; color:var(--ink); }
+  .brand-text span{ display:block; font-family:'IBM Plex Sans'; font-weight:500; font-size:11.5px; letter-spacing:0.04em; color:var(--ink-soft); margin-top:2px; }
+
+  .nav-links{ display:flex; align-items:center; gap:28px; }
+  .nav-links a{ text-decoration:none; font-size:14.5px; font-weight:500; color:var(--ink-soft); padding:4px 0; }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--ink); color:var(--paper);
+    padding:10px 18px; border-radius:3px; font-size:14px; font-weight:600;
+    text-decoration:none; white-space:nowrap;
+  }
+  .nav-cta:hover{ opacity:0.85; }
+  .nav-toggle{ display:none; background:none; border:1px solid var(--line); border-radius:4px; padding:8px 10px; cursor:pointer; }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    display:block; width:18px; height:2px; background:var(--ink); position:relative;
+  }
+  .nav-toggle span::before, .nav-toggle span::after{ content:''; position:absolute; left:0; }
+  .nav-toggle span::before{ top:-6px; } .nav-toggle span::after{ top:6px; }
+
+  @media (max-width:860px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; align-items:stretch; gap:0;
+      background:var(--paper-raised); border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .25s ease;
+    }
+    .nav-links.open{ max-height:400px; }
+    .nav-links a{ padding:14px 20px; border-top:1px solid var(--line-soft); font-size:16px; }
+    .nav-links .nav-cta{ margin:14px 20px; justify-content:center; }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:56px 0 76px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center; }
+  .eyebrow-tag{ display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--sage); margin-bottom:16px; }
+  .eyebrow-tag::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--sage); flex-shrink:0; }
+  .hero h1{ font-size:clamp(32px, 4.6vw, 52px); line-height:1.08; max-width:13ch; }
+  .hero p.lede{ margin-top:20px; font-size:17px; line-height:1.6; color:var(--ink-soft); max-width:46ch; }
+  .hero-actions{ display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:13px 20px; border-radius:3px; font-size:15px; font-weight:600;
+    text-decoration:none; border:1px solid transparent; cursor:pointer;
+    transition:opacity .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn-primary{ background:var(--brass); color:#fff; }
+  .btn-primary:hover{ opacity:0.88; }
+  .btn-outline{ background:transparent; color:var(--ink); border-color:var(--ink); }
+  .btn-outline:hover{ background:var(--ink); color:var(--paper); }
+  .btn-ghost{ background:transparent; color:var(--ink-soft); border-color:var(--line); }
+  .btn-ghost:hover{ border-color:var(--ink-soft); color:var(--ink); }
+
+  .hero-tag-photo{ position:relative; }
+  .tag-frame{
+    position:relative; background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:6px; padding:14px;
+    box-shadow:0 18px 40px -22px rgba(0,0,0,0.35);
+  }
+  .tag-frame img{ border-radius:3px; width:100%; aspect-ratio:3/2.6; object-fit:cover; }
+  .tag-punch{ position:absolute; top:-12px; left:28px; width:24px; height:24px; border-radius:50%; background:var(--paper); border:1px solid var(--line); }
+  .tag-string{ position:absolute; top:-30px; left:38px; width:2px; height:22px; background:var(--line); }
+  .tag-label{
+    position:absolute; bottom:-16px; right:16px; background:var(--ink); color:var(--paper);
+    font-family:'IBM Plex Mono'; font-size:12px; font-weight:600; padding:7px 12px; border-radius:3px;
+  }
+
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-tag-photo{ order:-1; max-width:420px; }
+  }
+
+  /* ---------- Section shell ---------- */
+  .section{ padding:72px 0; border-top:1px solid var(--line); }
+  .section-head{ max-width:640px; margin-bottom:44px; }
+  .section-kicker{ font-size:13px; font-weight:600; color:var(--brass-deep); margin-bottom:10px; }
+  .section-head h2{ font-size:clamp(26px,3vw,36px); line-height:1.14; }
+  .section-head p{ margin-top:14px; color:var(--ink-soft); font-size:16px; max-width:52ch; }
+
+  /* ---------- Services ---------- */
+  .service-list{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); }
+  .service-row{ display:flex; align-items:baseline; gap:14px; padding:19px 16px 19px 0; border-bottom:1px solid var(--line); min-width:0; }
+  .service-list .service-row:nth-child(odd){ border-right:1px solid var(--line); padding-left:4px; }
+  .service-list .service-row:nth-child(even){ padding-left:26px; }
+  .service-mark{ font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--ink-soft); min-width:24px; flex-shrink:0; }
+  .service-name{ font-size:16.5px; font-weight:500; min-width:0; }
+  .service-name small{ display:block; font-weight:400; font-size:13.5px; color:var(--ink-soft); margin-top:3px; }
+  .service-flag{
+    margin-left:auto; font-size:11px; font-weight:600; color:var(--sage);
+    background:color-mix(in srgb, var(--sage) 12%, transparent); padding:3px 8px; border-radius:20px; white-space:nowrap; flex-shrink:0;
+  }
+  @media (max-width:720px){
+    .service-list{ grid-template-columns:1fr; }
+    .service-list .service-row:nth-child(odd){ border-right:none; padding-left:0; }
+    .service-list .service-row:nth-child(even){ padding-left:0; }
+  }
+
+  /* ---------- Branches ---------- */
+  .branch-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .branch-card{ background:var(--paper-raised); border:1px solid var(--line); border-radius:6px; overflow:hidden; min-width:0; }
+  .branch-map{
+    aspect-ratio:16/9; border-bottom:1px dashed var(--line);
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:28px 28px;
+    background-color:var(--line-soft);
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none; color:var(--ink); position:relative;
+  }
+  .branch-map:hover{ background-color:color-mix(in srgb, var(--sky) 6%, var(--line-soft)); }
+  .branch-map-pin{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    font-size:13px; font-weight:600; color:var(--sky);
+  }
+  .branch-map-pin svg{ width:26px; height:26px; }
+  .branch-body{ padding:24px 24px 26px; }
+  .branch-name{ font-size:13px; font-weight:600; color:var(--sky); margin-bottom:6px; }
+  .branch-addr{ font-family:'Fraunces',serif; font-size:21px; font-weight:500; line-height:1.3; margin-bottom:18px; }
+  .branch-meta{ display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+  .branch-meta-row{ display:flex; gap:10px; font-size:14.5px; color:var(--ink-soft); flex-wrap:wrap; }
+  .branch-meta-row b{ color:var(--ink); font-weight:600; min-width:46px; flex-shrink:0; }
+  .branch-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+  .pill-link{ font-size:13.5px; font-weight:600; text-decoration:none; color:var(--ink); border:1px solid var(--line); padding:8px 14px; border-radius:20px; }
+  .pill-link:hover{ border-color:var(--ink); }
+  .branch-placeholder-note{
+    font-size:12.5px; color:var(--brass-deep); background:color-mix(in srgb, var(--brass) 12%, transparent);
+    padding:8px 12px; border-radius:4px; margin-top:16px;
+  }
+  @media (max-width:800px){ .branch-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Tracking ---------- */
+  .track-panel{ background:var(--ink); color:var(--paper); border-radius:8px; padding:40px 28px; position:relative; overflow:hidden; }
+  .track-grid{ display:grid; grid-template-columns:1fr 1.3fr; gap:40px; align-items:start; }
+  .track-panel h2{ color:var(--paper); font-size:clamp(23px,2.6vw,29px); }
+  .track-panel p{ color:color-mix(in srgb, var(--paper) 72%, transparent); margin-top:12px; font-size:15px; max-width:40ch; }
+  .track-form{ display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
+  .track-input{
+    flex:1; min-width:160px; background:color-mix(in srgb, var(--paper) 8%, transparent);
+    border:1px solid color-mix(in srgb, var(--paper) 25%, transparent); color:var(--paper);
+    padding:13px 16px; border-radius:3px; font-family:'IBM Plex Mono'; font-size:15px; letter-spacing:0.03em;
+  }
+  .track-input::placeholder{ color:color-mix(in srgb, var(--paper) 40%, transparent); }
+  .track-input:focus{ outline:none; border-color:var(--brass); background:color-mix(in srgb, var(--paper) 12%, transparent); }
+  .btn-track{ background:var(--brass); color:#fff; border:none; padding:13px 20px; border-radius:3px; font-weight:600; font-size:14.5px; cursor:pointer; }
+  .btn-track:hover{ opacity:0.88; }
+  .track-hint{ margin-top:12px; font-size:12.5px; color:color-mix(in srgb, var(--paper) 45%, transparent); }
+  .track-hint button{ background:none; border:none; color:var(--sky); text-decoration:underline; cursor:pointer; font-size:12.5px; padding:0; }
+  .track-ticket{ background:color-mix(in srgb, var(--paper) 6%, transparent); border:1px solid color-mix(in srgb, var(--paper) 16%, transparent); border-radius:6px; padding:22px 20px 24px; }
+  .track-ticket-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:22px; flex-wrap:wrap; gap:8px; }
+  .track-ticket-code{ font-family:'IBM Plex Mono'; font-size:14px; color:color-mix(in srgb, var(--paper) 60%, transparent); }
+  .track-ticket-name{ font-family:'Fraunces',serif; font-size:19px; }
+  .steps{ display:flex; justify-content:space-between; position:relative; }
+  .steps::before{ content:''; position:absolute; top:9px; left:9px; right:9px; height:2px; background:color-mix(in srgb, var(--paper) 16%, transparent); }
+  .step{ position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; flex:1; min-width:0; }
+  .step-dot{ width:19px; height:19px; border-radius:50%; background:var(--ink); border:2px solid color-mix(in srgb, var(--paper) 30%, transparent); z-index:1; }
+  .step.done .step-dot{ background:var(--sage); border-color:var(--sage); }
+  .step.current .step-dot{ background:var(--brass); border-color:var(--brass); box-shadow:0 0 0 4px color-mix(in srgb, var(--brass) 20%, transparent); }
+  .step-label{ font-size:11.5px; text-align:center; color:color-mix(in srgb, var(--paper) 55%, transparent); max-width:11ch; }
+  .step.done .step-label, .step.current .step-label{ color:var(--paper); font-weight:500; }
+  .track-error{ color:var(--danger); font-size:14px; margin-top:16px; }
+  @media (max-width:760px){ .track-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Order form ---------- */
+  .order-form{ display:grid; grid-template-columns:1fr 1fr; gap:18px 20px; max-width:820px; }
+  .field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .field.wide{ grid-column:1 / -1; }
+  .field label{ font-size:13.5px; font-weight:600; color:var(--ink); }
+  .field input, .field select, .field textarea{
+    font:inherit; font-size:15.5px; color:var(--ink); background:var(--paper-raised);
+    border:1px solid var(--line); border-radius:3px; padding:12px 14px; width:100%; min-width:0;
+  }
+  .field textarea{ resize:vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--sky); box-shadow:0 0 0 3px color-mix(in srgb, var(--sky) 22%, transparent); }
+  .field.invalid input{ border-color:var(--danger); }
+  .order-actions{ flex-direction:row; align-items:center; gap:16px; flex-wrap:wrap; }
+  .order-msg{ font-size:14.5px; color:var(--ink-soft); }
+  .order-msg.ok{ color:var(--sage); font-weight:600; }
+  .order-msg.err{ color:var(--danger); }
+  @media (max-width:640px){ .order-form{ grid-template-columns:1fr; } }
+
+  /* ---------- Offer tab + modal ---------- */
+  .offer-tab{
+    position:fixed; right:env(safe-area-inset-right, 0px); bottom:max(120px, calc(env(safe-area-inset-bottom, 0px) + 120px)); z-index:50;
+    background:var(--brass); color:#fff; border:none;
+    padding:14px 10px 14px 14px; border-radius:6px 0 0 6px;
+    writing-mode:vertical-rl; text-orientation:mixed;
+    font-weight:600; font-size:13.5px; letter-spacing:0.04em; cursor:pointer;
+    box-shadow:-4px 4px 14px -6px rgba(0,0,0,0.3);
+  }
+  .offer-tab:hover{ opacity:0.9; }
+
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.5);
+    display:flex; align-items:center; justify-content:center; z-index:100;
+    padding:max(20px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .modal-overlay.open{ opacity:1; pointer-events:auto; }
+  .offer-card{
+    background:var(--paper-raised); max-width:420px; width:100%; border-radius:8px;
+    overflow:hidden; transform:translateY(10px) scale(0.98); transition:transform .2s ease;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.45);
+  }
+  .modal-overlay.open .offer-card{ transform:translateY(0) scale(1); }
+  .offer-card-top{ background:var(--ink); color:var(--paper); padding:24px 26px 20px; position:relative; }
+  .offer-close{ position:absolute; top:14px; right:14px; background:none; border:none; color:color-mix(in srgb, var(--paper) 70%, transparent); font-size:22px; line-height:1; cursor:pointer; padding:4px; }
+  .offer-close:hover{ color:var(--paper); }
+  .offer-kicker{ font-size:12.5px; font-weight:600; color:var(--brass); }
+  .offer-card-top h3{ color:var(--paper); font-size:23px; margin-top:8px; line-height:1.2; }
+  .offer-card-body{ padding:22px 26px 26px; }
+  .offer-card-body p{ font-size:14.5px; color:var(--ink-soft); margin:0 0 18px; }
+  .offer-code-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; border:1.5px dashed var(--brass); border-radius:5px; padding:12px 16px; margin-bottom:20px; flex-wrap:wrap; }
+  .offer-code{ font-family:'IBM Plex Mono'; font-weight:600; font-size:16px; letter-spacing:0.05em; }
+  .offer-copy{ background:none; border:none; font-size:12.5px; font-weight:600; color:var(--sky); cursor:pointer; }
+
+  /* ---------- Footer ---------- */
+  .footer{ border-top:1px solid var(--line); padding:52px 0 max(32px, env(safe-area-inset-bottom, 0px)); }
+  .footer-grid{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:36px; margin-bottom:36px; }
+  .footer-brand{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .footer-brand img{ width:38px; height:38px; border-radius:50%; object-fit:cover; }
+  .footer-brand span{ font-family:'Fraunces',serif; font-size:18px; }
+  .footer p.tag{ color:var(--ink-soft); font-size:14px; max-width:32ch; }
+  .footer h4{ font-size:13px; font-weight:600; color:var(--ink); margin-bottom:14px; }
+  .footer ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .footer li{ font-size:14.5px; color:var(--ink-soft); }
+  .footer a{ text-decoration:none; color:var(--ink-soft); font-size:14.5px; }
+  .footer a:hover{ color:var(--ink); }
+  .footer-bottom{ border-top:1px solid var(--line); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--ink-soft); }
+  @media (max-width:760px){ .footer-grid{ grid-template-columns:1fr; gap:26px; } }
+
+  .reveal{ opacity:0; transform:translateY(8px); animation:reveal .55s ease forwards; }
+  @keyframes reveal{ to{ opacity:1; transform:translateY(0); } }
+</style>
+
+<nav class="nav">
+  <div class="nav-row">
+    <a href="#top" class="brand">
+      <img src="assets/logo.jpg" alt="Smyrna Dry Cleaning logo" />
+      <span class="brand-text">Smyrna Dry Cleaning<span>Family-run &middot; Smyrna, TN</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#branches">Locations</a>
+      <a href="#order">Start an Order</a>
+      <a href="#track">Track an Order</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:16154593005" class="nav-cta">Call (615) 459-3005</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="eyebrow-tag">Two locations in Smyrna, TN</div>
+      <h1>Pressed, mended, and ready when we say it's ready.</h1>
+      <p class="lede">Dry cleaning, tailoring, and garment care for the whole household — suits, gowns, drapes, comforters, and everything in between. Drop it off, we'll handle the rest.</p>
+      <div class="hero-actions">
+        <a href="tel:16154593005" class="btn btn-primary">Call (615) 459-3005</a>
+        <a href="sms:16159350518" class="btn btn-outline">Text (615) 935-0518</a>
+        <a href="#track" class="btn btn-ghost">Track an order &rarr;</a>
+      </div>
+    </div>
+    <div class="hero-tag-photo reveal" style="animation-delay:.1s">
+      <div class="tag-string"></div>
+      <div class="tag-punch"></div>
+      <div class="tag-frame">
+        <img src="assets/hero-suit.jpg" alt="Pressed suits ready for pickup at Smyrna Dry Cleaning" />
+        <div class="tag-label">Ready today</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">What we do</div>
+      <h2>Care for every garment, every room.</h2>
+      <p>From a single suit to a full set of drapes, each item is tagged, cleaned to its own specifications, and logged against your order — so it's never a guess where things stand.</p>
+    </div>
+
+    <div class="service-list">
+      <div class="service-row"><span class="service-mark">01</span><span class="service-name">Dry Cleaning<small>Shirts, suits, outerwear, and everyday garments</small></span></div>
+      <div class="service-row"><span class="service-mark">02</span><span class="service-name">Tailoring &amp; Alterations<small>Hems, take-ins, repairs, resizing</small></span></div>
+      <div class="service-row"><span class="service-mark">03</span><span class="service-name">Wedding Gown Preservation<small>Cleaned, boxed, and sealed for storage</small></span></div>
+      <div class="service-row"><span class="service-mark">04</span><span class="service-name">Monogramming<small>Initials and names on shirts, linens, robes</small></span></div>
+      <div class="service-row"><span class="service-mark">05</span><span class="service-name">Men's Suits<small>Full suit cleaning with crease and press</small></span></div>
+      <div class="service-row"><span class="service-mark">06</span><span class="service-name">Dresses<small>Formal, casual, and delicate fabrics</small></span></div>
+      <div class="service-row"><span class="service-mark">07</span><span class="service-name">Drapes<small>Pickup available for large or heavy sets</small></span></div>
+      <div class="service-row"><span class="service-mark">08</span><span class="service-name">Table Covers<small>Linens cleaned and pressed flat</small></span></div>
+      <div class="service-row"><span class="service-mark">09</span><span class="service-name">Comforters<small>Bulky bedding, cleaned and fluffed</small></span></div>
+      <div class="service-row"><span class="service-mark">10</span><span class="service-name">Laundry<small>Wash, dry, and fold by the pound</small></span></div>
+      <div class="service-row"><span class="service-mark">11</span><span class="service-name">Ironing<small>Press-only service, no cleaning needed</small></span></div>
+      <div class="service-row"><span class="service-mark">12</span><span class="service-name">Stain Removal<small>Spot treatment for tough or set-in stains</small></span></div>
+      <div class="service-row"><span class="service-mark">13</span><span class="service-name">Same-Day Service<span class="service-flag">Ask at drop-off</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="branches">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">Locations</div>
+      <h2>Two locations, one standard of care.</h2>
+      <p>Drop off and pick up at either location — your order follows you.</p>
+    </div>
+
+    <div class="branch-grid">
+      <div class="branch-card">
+        <a class="branch-map" href="https://www.google.com/maps/dir/?api=1&destination=35+S+Lowry+St+Smyrna+TN+37167" target="_blank" rel="noopener">
+          <span class="branch-map-pin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+            View on Google Maps
+          </span>
+        </a>
+        <div class="branch-body">
+          <div class="branch-name">Location 1</div>
+          <div class="branch-addr">35 S Lowry St<br>Smyrna, TN 37167</div>
+          <div class="branch-meta">
+            <div class="branch-meta-row"><b>Call</b> <a href="tel:16154593005">(615) 459-3005</a></div>
+            <div class="branch-meta-row"><b>Text</b> <a href="sms:16159350518">(615) 935-0518</a></div>
+            <div class="branch-meta-row"><b>Email</b> <a href="mailto:Smyrnadrycleaning1@gmail.com">Smyrnadrycleaning1@gmail.com</a></div>
+          </div>
+          <div class="branch-actions">
+            <a class="pill-link" href="https://www.google.com/maps/dir/?api=1&destination=35+S+Lowry+St+Smyrna+TN+37167" target="_blank" rel="noopener">Get directions</a>
+            <a class="pill-link" href="tel:16154593005">Call this location</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="branch-card">
+        <a class="branch-map" href="https://www.google.com/maps/search/?api=1&query=Smyrna+TN" target="_blank" rel="noopener">
+          <span class="branch-map-pin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+            View on Google Maps
+          </span>
+        </a>
+        <div class="branch-body">
+          <div class="branch-name">Location 2</div>
+          <div class="branch-addr">Address coming soon<br>Smyrna, TN</div>
+          <div class="branch-meta">
+            <div class="branch-meta-row"><b>Call</b> <a href="tel:16154593005">(615) 459-3005</a></div>
+            <div class="branch-meta-row"><b>Text</b> <a href="sms:16159350518">(615) 935-0518</a></div>
+            <div class="branch-meta-row"><b>Email</b> <a href="mailto:Smyrnadrycleaning1@gmail.com">Smyrnadrycleaning1@gmail.com</a></div>
+          </div>
+          <div class="branch-placeholder-note">Placeholder — send the real address and I'll pin the map and directions link to it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="track">
+  <div class="wrap">
+    <div class="track-panel">
+      <div class="track-grid">
+        <div>
+          <h2>Where's my order?</h2>
+          <p>Enter the claim number from your ticket to see its status.</p>
+          <form class="track-form" id="trackForm">
+            <input class="track-input" id="trackInput" placeholder="Claim number from your ticket" autocomplete="off" aria-label="Claim ticket number" />
+            <button class="btn-track" type="submit">Track</button>
+          </form>
+          <div class="track-hint" id="trackHint">Demo data for now — try <button type="button" data-demo="SDC-10432">SDC-10432</button> or <button type="button" data-demo="SDC-10488">SDC-10488</button></div>
+        </div>
+        <div>
+          <div id="trackResult"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="order">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">Start an order</div>
+      <h2>Tell us what you're bringing in.</h2>
+      <p>Send a request and we'll call or text to confirm pickup or drop-off. You pay at the counter.</p>
+    </div>
+    <form class="order-form" id="orderForm" novalidate>
+      <div class="field"><label for="orderName">Full name</label><input id="orderName" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="orderPhone">Phone</label><input id="orderPhone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
+      <div class="field"><label for="orderEmail">Email (optional)</label><input id="orderEmail" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="orderBranch">Location</label>
+        <select id="orderBranch" name="branch"><option>35 S Lowry St</option><option>Second location</option></select></div>
+      <div class="field"><label for="orderService">Service</label>
+        <select id="orderService" name="service">
+          <option>Dry Cleaning</option><option>Tailoring &amp; Alterations</option><option>Wedding Gown Preservation</option>
+          <option>Monogramming</option><option>Men's Suits</option><option>Dresses</option><option>Drapes</option>
+          <option>Table Covers</option><option>Comforters</option><option>Laundry</option><option>Ironing</option>
+          <option>Stain Removal</option><option>Same-Day Service</option>
+        </select></div>
+      <div class="field"><label for="orderDate">Preferred date</label><input id="orderDate" name="pickup_date" type="date"></div>
+      <div class="field wide"><label for="orderNotes">Notes</label><textarea id="orderNotes" name="notes" rows="3" placeholder="Items, stains, deadline"></textarea></div>
+      <div class="field"><label for="orderOffer">Offer code (optional)</label><input id="orderOffer" name="offer_code" autocapitalize="characters"></div>
+      <div class="field wide order-actions">
+        <button class="btn btn-primary" type="submit" id="orderSubmit">Send request</button>
+        <span class="order-msg" id="orderMsg" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:24px;">
+      <div class="section-kicker">Get in touch</div>
+      <h2>Questions before you drop off?</h2>
+    </div>
+    <div class="hero-actions">
+      <a href="tel:16154593005" class="btn btn-primary">Call (615) 459-3005</a>
+      <a href="sms:16159350518" class="btn btn-outline">Text (615) 935-0518</a>
+      <a href="mailto:Smyrnadrycleaning1@gmail.com" class="btn btn-ghost">Email us &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/logo.jpg" alt="Smyrna Dry Cleaning logo" />
+          <span>Smyrna Dry Cleaning</span>
+        </div>
+        <p class="tag">Full-service dry cleaning and tailoring, two locations in Smyrna, Tennessee.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>35 S Lowry St, Smyrna, TN 37167</li>
+          <li>Second location — coming soon</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="tel:16154593005">Call (615) 459-3005</a></li>
+          <li><a href="sms:16159350518">Text (615) 935-0518</a></li>
+          <li><a href="mailto:Smyrnadrycleaning1@gmail.com">Smyrnadrycleaning1@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/smyrnadrycleaning" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/share/18y8sfqZmK/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Smyrna Dry Cleaning</span>
+      <span>35 S Lowry St, Smyrna, TN 37167</span>
+    </div>
+  </div>
+</footer>
+
+<button class="offer-tab" id="offerTab" hidden>Current Offer</button>
+
+<div class="modal-overlay" id="offerOverlay">
+  <div class="offer-card" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
+    <div class="offer-card-top">
+      <button class="offer-close" id="offerClose" aria-label="Close">&times;</button>
+      <div class="offer-kicker" id="offerKicker"></div>
+      <h3 id="offerTitle"></h3>
+    </div>
+    <div class="offer-card-body">
+      <p id="offerDesc"></p>
+      <div class="offer-code-row" id="offerCodeRow" hidden>
+        <span class="offer-code" id="offerCode"></span>
+        <button class="offer-copy" id="offerCopyBtn">Copy code</button>
+      </div>
+      <a href="#order" class="btn btn-primary" id="offerUse" style="width:100%; justify-content:center;">Use it on an order</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   SUPABASE CONFIG — paste in the same two values already in
+   your Flutter app's lib/main.dart (Supabase.initialize(...)).
+   Nothing below that reads/writes live data will work until
+   these are filled in.
+   ============================================================ */
+const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_URL_HERE';
+const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+const SUPABASE_READY = !SUPABASE_URL.startsWith('PASTE_');
+
+function sbHeaders(extra){
+  return Object.assign({
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+  }, extra || {});
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open);
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', 'false');
+}));
+
+const offerOverlay = document.getElementById('offerOverlay');
+const offerTab = document.getElementById('offerTab');
+const offerClose = document.getElementById('offerClose');
+function openOffer(){ offerOverlay.classList.add('open'); }
+function closeOffer(){ offerOverlay.classList.remove('open'); }
+offerTab.addEventListener('click', openOffer);
+offerClose.addEventListener('click', closeOffer);
+offerOverlay.addEventListener('click', e => { if (e.target === offerOverlay) closeOffer(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOffer(); });
+
+document.getElementById('offerUse').addEventListener('click', closeOffer);
+
+/* The offer comes from the `offers` table (added in the admin app).
+   Only a row that is active AND whose start/end window covers right
+   now is shown; otherwise the tab stays hidden. */
+let currentOffer = null;
+async function loadOffer(){
+  if (!SUPABASE_READY) return;
+  try {
+    const now = new Date().toISOString();
+    const url = `${SUPABASE_URL}/rest/v1/offers?select=title,description,code,ends_at`
+      + `&active=eq.true&starts_at=lte.${encodeURIComponent(now)}&ends_at=gte.${encodeURIComponent(now)}`
+      + `&order=starts_at.desc&limit=1`;
+    const res = await fetch(url, { headers: sbHeaders() });
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (!rows.length) return;
+    currentOffer = rows[0];
+    const ends = new Date(currentOffer.ends_at).toLocaleDateString('en-US', { month:'long', day:'numeric' });
+    document.getElementById('offerKicker').textContent = 'Offer ends ' + ends;
+    document.getElementById('offerTitle').textContent = currentOffer.title;
+    document.getElementById('offerDesc').textContent = currentOffer.description || '';
+    if (currentOffer.code) {
+      document.getElementById('offerCode').textContent = currentOffer.code;
+      document.getElementById('offerCodeRow').hidden = false;
+      const f = document.getElementById('orderOffer');
+      if (f) f.value = currentOffer.code;
+    }
+    offerTab.hidden = false;
+    try {
+      if (!sessionStorage.getItem('sdc_offer_seen')) {
+        setTimeout(() => { openOffer(); sessionStorage.setItem('sdc_offer_seen', '1'); }, 1800);
+      }
+    } catch(e) {}
+  } catch(e) { /* offline or blocked: site works without the offer */ }
+}
+loadOffer();
+
+document.getElementById('offerCopyBtn').addEventListener('click', () => {
+  const code = document.getElementById('offerCode').textContent;
+  const btn = document.getElementById('offerCopyBtn');
+  const prev = btn.textContent;
+  navigator.clipboard?.writeText(code).then(() => {
+    btn.textContent = 'Copied';
+    setTimeout(() => btn.textContent = prev, 1500);
+  }).catch(() => {});
+});
+
+
+/* ---------- Order request form -> web_order_requests ---------- */
+const orderForm = document.getElementById('orderForm');
+const orderMsg = document.getElementById('orderMsg');
+function setOrderMsg(text, cls){ orderMsg.textContent = text; orderMsg.className = 'order-msg ' + (cls || ''); }
+orderForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(orderForm);
+  const name = (f.get('name') || '').trim();
+  const phone = (f.get('phone') || '').trim();
+  orderForm.querySelectorAll('.field').forEach(x => x.classList.remove('invalid'));
+  if (!name || phone.replace(/\D/g,'').length < 10) {
+    if (!name) document.getElementById('orderName').parentElement.classList.add('invalid');
+    if (phone.replace(/\D/g,'').length < 10) document.getElementById('orderPhone').parentElement.classList.add('invalid');
+    setOrderMsg('Enter your name and a 10-digit phone number.', 'err');
+    return;
+  }
+  if (!SUPABASE_READY) { setOrderMsg('Online requests are not connected yet. Please call (615) 459-3005.', 'err'); return; }
+  const btn = document.getElementById('orderSubmit');
+  btn.disabled = true; setOrderMsg('Sending…');
+  const row = {
+    name, phone,
+    email: (f.get('email') || '').trim() || null,
+    branch: f.get('branch'),
+    service: f.get('service'),
+    pickup_date: f.get('pickup_date') || null,
+    notes: (f.get('notes') || '').trim() || null,
+    offer_code: (f.get('offer_code') || '').trim().toUpperCase() || null,
+  };
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/web_order_requests`, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+      body: JSON.stringify(row),
+    });
+    if (!res.ok) throw new Error(res.status);
+    orderForm.reset();
+    if (currentOffer && currentOffer.code) document.getElementById('orderOffer').value = currentOffer.code;
+    setOrderMsg('Request sent. We will contact you to confirm.', 'ok');
+  } catch (err) {
+    setOrderMsg('Could not send. Please try again or call (615) 459-3005.', 'err');
+  } finally { btn.disabled = false; }
+});
+
+/* ============================================================
+   ORDER TRACKING — demo data below.
+
+   To wire this to live Supabase data:
+
+   1. In the Supabase SQL editor, create a public read-only VIEW
+      that exposes ONLY the tracking fields (never the full
+      `orders` table, which has customer and pricing data):
+
+        create view public_order_status as
+          select barcode as claim_code, status, created_at, delivered_at
+          from orders;
+
+        grant select on public_order_status to anon;
+
+   2. Replace fetchOrderStatus() below with:
+
+        async function fetchOrderStatus(code) {
+          const res = await fetch(
+            `${SUPABASE_URL}/rest/v1/public_order_status?claim_code=eq.${encodeURIComponent(code)}`,
+            { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } }
+          );
+          const rows = await res.json();
+          return rows[0] || null;
+        }
+
+   3. Map the returned `status` string to one of the four steps
+      below (Dropped Off / Cleaning / Ready / Picked Up).
+   ============================================================ */
+
+const DEMO_ORDERS = {
+  'SDC-10432': { name: 'J. Winfrey', status: 'ready' },
+  'SDC-10488': { name: 'M. Horn', status: 'cleaning' },
+};
+
+const STEPS = [
+  { key: 'dropped', label: 'Dropped Off' },
+  { key: 'cleaning', label: 'Cleaning' },
+  { key: 'ready', label: 'Ready' },
+  { key: 'picked_up', label: 'Picked Up' },
+];
+
+function mapStatus(status){
+  const v = (status || '').toLowerCase();
+  if (v === 'delivered') return 'picked_up';
+  if (v === 'ready') return 'ready';
+  if (v === 'voided') return 'voided';
+  if (['new','pending','received','dropped off'].includes(v)) return 'dropped';
+  return 'cleaning';
+}
+async function fetchOrderStatus(code) {
+  if (SUPABASE_READY) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/public_order_status?claim_code=eq.${encodeURIComponent(code.trim())}&select=claim_code,status&limit=1`, { headers: sbHeaders() });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return rows[0] ? { claim_code: rows[0].claim_code, name: 'Your order', status: mapStatus(rows[0].status) } : null;
+  }
+  await new Promise(r => setTimeout(r, 350));
+  const order = DEMO_ORDERS[code.toUpperCase().trim()];
+  return order ? { claim_code: code.toUpperCase().trim(), ...order } : null;
+}
+
+function renderTicket(order) {
+  if (order.status === 'voided') return `<div class="track-error">Order ${order.claim_code} was cancelled. Call (615) 459-3005 with questions.</div>`;
+  const idx = STEPS.findIndex(s => s.key === order.status);
+  const stepsHtml = STEPS.map((s, i) => {
+    const cls = i < idx ? 'done' : (i === idx ? 'current' : '');
+    return `<div class="step ${cls}"><div class="step-dot"></div><div class="step-label">${s.label}</div></div>`;
+  }).join('');
+  return `
+    <div class="track-ticket">
+      <div class="track-ticket-head">
+        <span class="track-ticket-name">${order.name}</span>
+        <span class="track-ticket-code mono">${order.claim_code}</span>
+      </div>
+      <div class="steps">${stepsHtml}</div>
+    </div>`;
+}
+
+if (SUPABASE_READY) document.getElementById('trackHint').hidden = true;
+const trackForm = document.getElementById('trackForm');
+const trackInput = document.getElementById('trackInput');
+const trackResult = document.getElementById('trackResult');
+
+async function runTrack(code) {
+  if (!code) return;
+  trackResult.innerHTML = '<div style="color:color-mix(in srgb, var(--paper) 60%, transparent); font-size:14px;">Looking it up&hellip;</div>';
+  const order = await fetchOrderStatus(code);
+  if (!order) {
+    trackResult.innerHTML = `<div class="track-error">No order found for "${code}". Check the claim number and try again, or call us at (615) 459-3005.</div>`;
+    return;
+  }
+  trackResult.innerHTML = renderTicket(order);
+}
+
+trackForm.addEventListener('submit', e => {
+  e.preventDefault();
+  runTrack(trackInput.value);
+});
+document.querySelectorAll('[data-demo]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    trackInput.value = btn.dataset.demo;
+    runTrack(btn.dataset.demo);
+  });
+});
+</script>
+
+</body></html>
